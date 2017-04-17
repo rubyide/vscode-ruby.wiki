@@ -34,3 +34,36 @@ The workflow of setting a breakpoint is like
 As you can see from above diagram, the workflow involves 4 components so if we run into any trouble, the first thing we should do is figuring out where it breaks.
 
 A common issue we see often is `setting breakpoints doesn't work balablabala`, the first thing we should check is `ruby-debug-ide` does work reasonably in this case.
+
+Firstly, I'll try to debug the ruby project through command line
+
+```
+> rdebug-ide main.rb
+Fast Debugger (ruby-debug-ide 0.6.0, debase 0.2.2.beta10, file filtering is supported) listens on 127.0.0.1:1234
+```
+
+You can see that we are running `ruby-debug-ide 0.6.0 ` and the real debugger under the hood is `debase 0.2.2.beta10`. It's not an interactive shell so we need to communicate with it through sockets.
+
+```
+> telnet 127.0.0.1  1234
+Trying 127.0.0.1...
+Connected to localhost.
+Escape character is '^]'.
+```
+
+Then set a breakpoint, start the debugging session, continue.
+
+```
+> telnet 127.0.0.1  1234
+Trying 127.0.0.1...
+Connected to localhost.
+Escape character is '^]'.
+break main.rb:2
+<breakpointAdded no="1" location="/Users/penlv/code/rubytest/main.rb:2"/>
+start
+<breakpoint file="/Users/penlv/code/rubytest/main.rb" line="2" threadId="2"/> // breakpoint hit
+c
+Connection closed by foreign host.
+```
+
+If you can set a breakpoint directly in cmd, then it must be a problem with VSCode-Ruby extension. Otherwise it means either we call the wrong command, or `ruby-debug-ide`/`debase` just doesn't support. If it's the latter case, there is nothing we can do in this extension and we need to file bugs/feature requests to upstream, or maybe help them with it.
