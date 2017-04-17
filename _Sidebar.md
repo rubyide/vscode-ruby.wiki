@@ -1,5 +1,5 @@
 **Setup**
-* [[1.-Debugger-Installation]]
+* [[Debugger Installation](https://github.com/rubyide/vscode-ruby/wiki/1.-Debugger-Installation)]
 
 **How to contribute**
 * [[Debugger]]
